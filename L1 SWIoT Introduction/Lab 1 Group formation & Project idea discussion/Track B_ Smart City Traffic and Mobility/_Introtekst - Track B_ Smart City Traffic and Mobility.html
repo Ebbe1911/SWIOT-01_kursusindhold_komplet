@@ -1,0 +1,313 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><base href="https://brightspace.au.dk"><title>Track B: Smart City Traffic and Mobility</title></head><body><h1>Track B: Smart City Traffic and Mobility</h1><h2>Track B: Smart City Traffic and Mobility</h2>
+<table border="1" style="border-collapse: collapse;width: 100.049%;"><colgroup><col style="width: 99.9865%;"/></colgroup>
+<tbody>
+<tr>
+<td>
+<p><em><span style="font-size: 16px;"><strong>Lab 1 is an exploratory lab</strong>. You are <span style="text-decoration: underline;">NOT expected to complete every activity or question.</span><span></span></span></em></p>
+<ul>
+<li style="font-size: 16px;font-style: italic;"><em><span style="font-size: 16px;">Choose ONE track.</span></em></li>
+<li style="font-size: 16px;font-style: italic;"><em><span style="font-size: 16px;">Start with the Core Activity.</span></em></li>
+<li style="font-size: 16px;font-style: italic;"><em><span style="font-size: 16px;">If you have more time, continue with the Extension Activities.</span></em></li>
+<li style="font-size: 16px;font-style: italic;"><em><span style="font-size: 16px;">There is <span style="text-decoration: underline;">no required submission for Lab 1</span>.</span></em></li>
+</ul>
+<p><em><span style="font-size: 16px;">The <strong>purpose is to discuss, explore and identify IoT software problems</strong> that we will learn how to solve during the course.</span></em></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Focus: Distributed IoT Software&#160;</p>
+<p>Lab 1: Understanding IoT Software Problems Before Choosing the Technology</p>
+<h3>1. What is this track about?</h3>
+<p>A Smart City Traffic system is a distributed IoT System.&#160;</p>
+<p>Many IoT devices are located at different places across the city. They continuously observe what is happening in the physical world and send information to different software applications.&#160;</p>
+<p>For example:&#160;</p>
+<ul>
+<li>Connected buses report their position and movement.</li>
+<li>Traffic sensors measure traffic flow and speed.</li>
+<li>Roadside sensors observe local road conditions.</li>
+<li>Parking sensors report parking-space availability.</li>
+<li>Traffic signals receive information used for traffic management.</li>
+<li>At the software side, the same IoT information may be needed by several different applications.</li>
+</ul>
+<h3></h3>
+<h3>Challenge</h3>
+<ul>
+<li>The <strong>challenge </strong>is that these devices and software applications do <strong><span style="text-decoration: underline;">not </span>necessarily</strong> receive, process, or understand information at exactly <strong><span style="text-decoration: underline;">the same time</span>.</strong>&#160;</li>
+<li>In this track B, you will <strong>investigate</strong> <span style="text-decoration: underline;"><strong>what happens</strong> </span><strong><span style="text-decoration: underline;">when</span> </strong>information is <strong>delayed</strong>, <strong>duplicated</strong>, <strong>received in a different order</strong>, or <strong>temporarily unavailable.</strong>&#160;</li>
+<li>You are NOT expected to solve these problems using a particular technology yet.&#160;</li>
+</ul>
+<p>First, Understand the problem.&#160;</p>
+<h3>2. Smart City System</h3>
+<p>Assume that a city operates the following IoT system.&#160;</p>
+<p>Physical IoT sources:&#160;</p>
+<ul>
+<li>Connected buses</li>
+<li>Connected vehicles</li>
+<li>Traffic-flow sensors</li>
+<li>Parking sensors</li>
+<li>Traffic signals</li>
+</ul>
+<p>Their information is used by several <strong>Software functions</strong>:&#160;</p>
+<ul>
+<li>Traffic Monitoring</li>
+<li>Incident Management</li>
+<li>Traffic Signal Management&#160;</li>
+<li>Passenger Information</li>
+<li>Data Storage</li>
+<li>City Analytics</li>
+</ul>
+<p>A simplified system is:&#160;</p>
+<table border="1" style="border-collapse: collapse;width: 65.5215%;"><colgroup><col style="width: 100%;"/></colgroup>
+<tbody>
+<tr>
+<td>Connected Buses<br/>Connected Vehicles<br/>Traffic Sensors<br/>Roadside Sensors<br/>Parking Sensors<br/>&#160; &#160; &#160; &#160; |<br/>&#160; &#160; &#160; &#160; v<br/>&#160;IoT Communication<br/>&#160; &#160; &#160; &#160; &#160; |<br/>&#160; &#160; &#160; &#160; &#160; +------ Traffic Monitoring<br/>&#160; &#160; &#160; &#160; &#160; |<br/>&#160; &#160; &#160; &#160; &#160; +------ Incident Management<br/>&#160; &#160; &#160; &#160; &#160; |<br/>&#160; &#160; &#160; &#160; &#160; +------ Traffic Signal Management<br/>&#160; &#160; &#160; &#160; &#160; |<br/>&#160; &#160; &#160; &#160; &#160; +------ Passenger Information<br/>&#160; &#160; &#160; &#160; &#160; |<br/>&#160; &#160; &#160; &#160; &#160; +------ Data Storage<br/>&#160; &#160; &#160; &#160; &#160; |<br/>&#160; &#160; &#160; &#160; &#160; +------ City Analytics</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not worry about</strong> what technology is used inside &quot;IoT Communication&quot;.&#160;<br/>That is something we will study later.&#160;<br/><strong>For now, investigate how the software should behave.&#160;</strong></p>
+<h3><strong>3. Activity 1: What actually happend? When did it happen, and when did the software know?&#160;</strong></h3>
+<ul>
+<li>Consider one road section in the city e.g., Finlandsgade in Aarhus&#160;</li>
+<li>At around 09:17, the following events occur:&#160;</li>
+</ul>
+<table style="border-collapse: collapse;border-color: #000000;width: 100.049%;height: 431.392px;" border="1">
+<thead>
+<tr style="height: 44.8295px;">
+<th style="border-color: #000000;width: 10.7094%;">Time</th>
+<th style="border-color: #000000;width: 84.5266%;">What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:20</td>
+<td style="border-color: #000000;width: 84.5266%;">Road sensor detects unusually slow traffic</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:22</td>
+<td style="border-color: #000000;width: 84.5266%;">Bus 17 reports a sudden speed reduction</td>
+</tr>
+<tr style="height: 72.7557px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:24</td>
+<td style="border-color: #000000;width: 84.5266%;">A connected vehicle generates an EMERGENCY_BRAKING event, Event ID 31</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:27</td>
+<td style="border-color: #000000;width: 84.5266%;">Traffic Monitoring receives the slow-traffic event</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:29</td>
+<td style="border-color: #000000;width: 84.5266%;">Incident Management receives Event 31</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:30</td>
+<td style="border-color: #000000;width: 84.5266%;">Incident Management receives Event 31 again</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:32</td>
+<td style="border-color: #000000;width: 84.5266%;">Bus 17 reports that it is moving normally again</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 10.7094%;">09:17:35</td>
+<td style="border-color: #000000;width: 84.5266%;">An older location message from Bus 17 arrives</td>
+</tr>
+</tbody>
+</table>
+<p><span style="color: #4500db;"><strong>Your task</strong></span> is to separate two things:</p>
+<ul>
+<li>What actually happened in the physical world?</li>
+<li>What did the software receive, and when?</li>
+</ul>
+<p><span style="color: #4500db;">tips</span>:&#160;</p>
+<p>The software receives information about physical events, but receiving the information is not necessarily the same as the event happening.</p>
+<p><strong>Analyze the sequence from a software perspective.</strong></p>
+<h3>Part A. Separate physical events from software reception</h3>
+<p>For each item, identify:&#160;</p>
+<ol>
+<li>When did the <span style="text-decoration: underline;">physical event</span> or measurement occur?&#160;</li>
+<li>When did <span style="text-decoration: underline;">a software component receive information</span> about it</li>
+<li>Are <span style="text-decoration: underline;">these two times</span> necessarily the same?</li>
+<li>What could go wrong if the software only uses the time at which the information was received?&#160;</li>
+</ol>
+<p>Try to complete a table:&#160;</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Information</th>
+<th style="border-color: #000000;">When did it happen or get measured?</th>
+<th style="border-color: #000000;">When was it received?</th>
+<th style="border-color: #000000;">What could the software misunderstand?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">Slow traffic</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Emergency braking</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Bus location</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+</tbody>
+</table>
+<p>This should naturally lead you to think toward:&#160;</p>
+<ul>
+<li>Event time</li>
+<li>Receive time&#160;</li>
+</ul>
+<p><em>without knowing those terms first, but your brain will think about these kind of happenings , then later into software concept, you can think about these terms for your software.</em>&#160;</p>
+<h3>Part B. Decide what represents the current state</h3>
+<ul>
+<li>At 07:17:32, Bus 17 sends a new position and reports normal movement.&#160;</li>
+<li>At 07:17:35, Traffic Monitoring receives an older position measurement from the same bus.</li>
+</ul>
+<p><strong><span style="color: #4500db;">Discuss</span></strong>:&#160;</p>
+<ol>
+<li><span style="color: #202122;">Which position should the live traffic map show at 07:17:35?&#160;</span></li>
+<li><span style="color: #202122;">What information should the software use to decide which position is newer?&#160;</span></li>
+<li><span style="color: #202122;">What could happen if the software simply assumes that the last message received contains the newest information?&#160;</span></li>
+<li><span style="color: #202122;">Should the older position be discarded completely, or could another software function still use it?&#160;</span></li>
+</ol>
+<p><span style="color: #202122;">Important point to take:&#160;</span></p>
+<p><span style="color: #202122;"><strong>Software should distinguish when data was generated or measured from when it was received.</strong> <span style="text-decoration: underline;">The latest received message is not necessarily the latest physical state</span>. <span style="text-decoration: underline;"><strong>Why</strong>?</span></span></p>
+<h3><span style="color: #202122;">Part C. One physical event, two received messages&#160;</span></h3>
+<ul>
+<li><span style="color: #202122;">The connected vehicle generated: </span>
+<ul>
+<li><span style="color: #202122;">Event 31 at 07:17:24.&#160;</span></li>
+</ul>
+</li>
+<li>Incident Management receives:&#160;
+<ul>
+<li><span></span>Event 31 at 07:17:29 and Event 31 at 07:17:30.&#160;</li>
+</ul>
+</li>
+</ul>
+<p>Discuss from the software perspective:<span></span></p>
+<ol>
+<li>Should Incident Management create one incident or two incidents?</li>
+<li>What information could the software use to determine whether these messages represent the same physical event?</li>
+<li>What could happen if the software processes every received message as a new event?</li>
+<li>How would the situation be different if the vehicle actually performed emergency braking twice?</li>
+</ol>
+<p>You might use this table :&#160;</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Information</th>
+<th style="border-color: #000000;">Why might the software need it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">Device identity</td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Event identity</td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Time of event</td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Event type</td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Measurement or state</td>
+<td style="border-color: #000000;"></td>
+</tr>
+</tbody>
+</table>
+<h3><span style="color: #202122;">Part D. Same data, different software purpose&#160;</span></h3>
+<p><span style="color: #202122;">Now, old bus 17 location arrives late. <br/>Consider 3 software components:&#160;</span></p>
+<ul>
+<li><span style="color: #202122;">Live Traffic Monitoring&#160;</span></li>
+<li><span style="color: #202122;">Data Storage&#160;</span></li>
+<li><span style="color: #202122;">City Analytics&#160;</span></li>
+</ul>
+<p><span style="color: #202122;">Should all three handle this delayed location in exactly the same way?&#160;</span></p>
+<table style="border-collapse: collapse;border-color: #000000;width: 100.049%;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;width: 33.5947%;">Software component</th>
+<th style="border-color: #000000;width: 27.6215%;">Use the delayed location?</th>
+<th style="border-color: #000000;width: 29.1117%;">Use it as current state?</th>
+<th style="border-color: #000000;width: 9.79459%;">Why?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;width: 33.5947%;">Live Traffic Monitoring</td>
+<td style="border-color: #000000;width: 27.6215%;"></td>
+<td style="border-color: #000000;width: 29.1117%;"></td>
+<td style="border-color: #000000;width: 9.79459%;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;width: 33.5947%;">Data Storage</td>
+<td style="border-color: #000000;width: 27.6215%;"></td>
+<td style="border-color: #000000;width: 29.1117%;"></td>
+<td style="border-color: #000000;width: 9.79459%;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;width: 33.5947%;">City Analytics</td>
+<td style="border-color: #000000;width: 27.6215%;"></td>
+<td style="border-color: #000000;width: 29.1117%;"></td>
+<td style="border-color: #000000;width: 9.79459%;"></td>
+</tr>
+</tbody>
+</table>
+<p></p>
+<h3>Part E: From Observation to Software thinking.&#160;</h3>
+<p>Based on previous analysis (your answers to the questions), try to think possible three <span style="text-decoration: underline;">rules for software</span> in this type of IoT system should follow when processing IoT information.&#160;</p>
+<p>Think about:&#160;</p>
+<ul>
+<li>How should software determine which information is newer?</li>
+<li>How should software recognize repeated information?</li>
+<li>How should software distinguish current state from historical information?</li>
+</ul>
+<p>These kind of software thinking will help you later.&#160;</p>
+<hr/>
+<h3>Summary of recommended Activities&#160;</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core</td>
+<td>Activity A: Physical event versus software reception</td>
+</tr>
+<tr>
+<td>Recommended</td>
+<td>Activity B: Decide what represents current state</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td>Activity C: Duplicate event</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td>Activity D: Different software purposes</td>
+</tr>
+<tr>
+<td>Wrap-up</td>
+<td>Activity E: Derive software rules</td>
+</tr>
+</tbody>
+</table>
+<p></p></body></html>

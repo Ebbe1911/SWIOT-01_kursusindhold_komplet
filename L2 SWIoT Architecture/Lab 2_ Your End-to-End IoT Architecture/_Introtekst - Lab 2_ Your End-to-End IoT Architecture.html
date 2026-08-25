@@ -1,0 +1,237 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><base href="https://brightspace.au.dk"><title>Lab 2: Your End-to-End IoT Architecture</title></head><body><h1>Lab 2: Your End-to-End IoT Architecture</h1><p>Brainstorm your own SWIoT Project idea,&#160;</p>
+<ul>
+<li><strong>Using your own SWIoT project idea or Use Sample Project Track A, Track B, Track C in Lab 1,</strong> and <strong>work on an initial version of end-to-end IoT software architecture</strong>.</li>
+<li>Your architecture should show
+<ul>
+<li>what the system needs to do,</li>
+<li>how responsibilities are divided,</li>
+<li>where processing should take place, and</li>
+<li>how data moves through the complete system&#160;</li>
+<li>which communication protocols used</li>
+</ul>
+</li>
+</ul>
+<p>At this stage, do not start by selecting MQTT, CoAP, AWS, Azure, Raspberry Pi, Node.js, etc. Start from what your system needs to do.</p>
+<p>You could structure Lab 2 around 5 tasks:&#160;</p>
+<h3>Task 1. Define your IoT system boundary&#160;</h3>
+<ul>
+<li>describe your project in only a few lines.&#160;</li>
+<li>e.g., project:&#160;
+<ul>
+<li>What physical or real-world situation does your system interact with?<span></span></li>
+<li>Who or what uses the system?</li>
+<li>What information enters the software system?</li>
+<li>What information or action comes out?</li>
+</ul>
+</li>
+<li>For example, a group&#39;s project could be: <br/>&quot;City bicycle availability system that collects bicycle availability information from multiple locations and provides current availability, historical usage, and demand information&quot;<br/>or&#160;<br/>&quot;Campus monitoring system that analyzes operational information and identifies unusual behavior&quot;<br/>or&#160;</li>
+</ul>
+<hr/>
+<h3>2. Identify software responsibilities&#160;</h3>
+<p>Ask:<span></span></p>
+<p>Before drawing your architecture, identify what your software actually needs to do.</p>
+<p>For example:<span></span></p>
+<ul>
+<li>Acquire or receive IoT data</li>
+<li>Validate data</li>
+<li>Maintain current state</li>
+<li>Make local decisions</li>
+<li>Control something</li>
+<li>Store historical data</li>
+<li>Process or aggregate data</li>
+<li>Generate events</li>
+<li>Provide notifications</li>
+<li>Perform analytics</li>
+<li>Provide an API</li>
+<li>Provide information to a user interface</li>
+<li>Integrate with external systems</li>
+<li>Not every project needs all of these.</li>
+</ul>
+<p>or you can also check questions in Lab 1 if any questions related to your IoT project</p>
+<p>You may complete this:&#160;</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Software responsibility</th>
+<th style="border-color: #000000;">Why does your system need it?</th>
+<th style="border-color: #000000;">Input</th>
+<th style="border-color: #000000;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h3>Task 3 Think about the logical architecture&#160;</h3>
+<p>can draw components. e.g., related software responsibilities into components. Give each component a clear responsibility. refer e.g., IoT stack in L2 or Cloud side in L2 etc. Each group architecture may look completely different. That is completely fine.&#160;</p>
+<p>Ask some questions:&#160;</p>
+<ul>
+<li>Why is this component?&#160;</li>
+<li>Why did you separate these?</li>
+<li>What happens to this data? Think about interface with, how to deliver, how to process, how to store etc. which data to keep etc.&#160;</li>
+<li>etc..&#160;</li>
+</ul>
+<hr/>
+<h3>Task 4. Now make Edge (Embedded) versus Cloud an architecture decision or together&#160;</h3>
+<p>After the logical architecture exists, decide whether include:&#160;</p>
+<ul>
+<li>Local device<span></span></li>
+<li>Gateway</li>
+<li>Edge system</li>
+<li>Local server</li>
+<li>Cloud</li>
+<li>Client/application</li>
+<li>External service</li>
+<li>etc</li>
+</ul>
+<p>Also, may consider:&#160;</p>
+<ul>
+<li>Latency<span></span></li>
+<li>Internet availability</li>
+<li>Data volume</li>
+<li>Required processing</li>
+<li>Storage</li>
+<li>Privacy</li>
+<li>Scalability</li>
+<li>Need for information from multiple devices</li>
+<li>Local autonomy</li>
+<li>etc.&#160;</li>
+</ul>
+<p>Note: do not assume some specific is better than other. Always, Just the decision as engineering reasons for you project. (be objective , not subject)</p>
+<hr/>
+<h3>Task 5. Think Challenges for your architecture</h3>
+<p>These challenges can be fail cases. think about fail case. you may not only handle the sunshine scenarios. you prepare fail cases from the beginning. <em>what happens if these challenges occur into your IoT system, which component can handle the fail? what to do in the fail cases in your IoT system. Think these while you are architecturing. you may need a component (logical, physical) for it.&#160;</em></p>
+<h4>Challenge 1: Connectivity</h4>
+<p>Internet connectivity is unavailable temporarily.</p>
+<p>Ask yourself:<span></span></p>
+<ul>
+<li>Which functions in your system still work?</li>
+<li>Which functions stop?</li>
+<li>Which functions operate in degraded mode?</li>
+<li>What happens to data generated during the outage?</li>
+<li>What happens when connectivity returns?</li>
+</ul>
+<h4>Challenge 2: Scalability&#160;</h4>
+<p>Imagine your system becomes/grows 100 times larger.</p>
+<p>for example:&#160;</p>
+<ul>
+<li>10 devices becomes 1,000.<span></span></li>
+<li>100 users becomes 10,000.</li>
+<li>1 building becomes 100 buildings.</li>
+<li>1 farm becomes 100 farms.</li>
+</ul>
+<p>Ask yourself:&#160;</p>
+<ul>
+<li>Which part of your architecture becomes problematic first?<span></span></li>
+<li>Would you move or divide any software responsibility?</li>
+</ul>
+<h3>Challenge 3: Changing requirement</h3>
+<p>This is not ideal, but in real life , it can happen , requirement can change especially in the school project. Of course, some project may not happen this challenge.&#160;</p>
+<p>For example, it may happen later:&#160;</p>
+<ul>
+<li>Historical analytics is now required.<span></span></li>
+<li>Real-time alarms are added.</li>
+<li>Another application needs the same data.</li>
+<li>Offline operation becomes required.</li>
+<li>Users need remote control.</li>
+<li>A third-party system needs access.</li>
+</ul>
+<p>You may need to have this caution:</p>
+<ul>
+<li>Does your architecture accommodate the new requirement?&#160;</li>
+<li>What must change?</li>
+</ul>
+<p>Therefore, Lab 2 is the initial architecture, you may update your architecture gradually while you are working on your IoT project during the course.&#160;</p>
+<p>By end of Lab 2, you may have these:&#160;</p>
+<ol>
+<li>Project system boundary. : what to include , what IoT project&#160;<span></span></li>
+<li>List of major software responsibilities.</li>
+<li>Logical software architecture.</li>
+<li>Device, Edge, Cloud or other deployment decisions.</li>
+<li>Major end-to-end data flow.</li>
+<li>Analysis of connectivity failure.</li>
+<li>Analysis of scaling.</li>
+<li style="color: #90989d;"><span style="color: #90989d;">(later) Architecture Version 2 after reconsideration. (not Lab 2)&#160;</span></li>
+</ol>
+<p>Keep your initial architecture. You will use it again in later labs&#160;</p>
+<hr/>
+<h3>SWIoT Group Project.</h3>
+<p>Overall , You will work your own SWIoT Group Project for the entire course.&#160;</p>
+<p>You are free to choose the IoT application domain, project idea, architecture and technologies. However, your project must demonstrate the required SWIoT learning outcomes.</p>
+<table style="border-collapse: collapse;border-color: #000000;width: 100.049%;height: 593.807px;" border="1">
+<thead>
+<tr style="height: 44.8295px;">
+<th style="border-color: #000000;width: 19.9751%;">Dimension</th>
+<th style="border-color: #000000;width: 75.2609%;">Minimum expectation</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">IoT context</td>
+<td style="border-color: #000000;width: 75.2609%;">A genuine interaction with a physical or real-world system</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">Architecture</td>
+<td style="border-color: #000000;width: 75.2609%;">More than a single monolithic application</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">End to end</td>
+<td style="border-color: #000000;width: 75.2609%;">Information flows across multiple software/system stages</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">Communication</td>
+<td style="border-color: #000000;width: 75.2609%;">At least one justified IoT communication approach</td>
+</tr>
+<tr style="height: 72.7557px;">
+<td style="border-color: #000000;width: 19.9751%;">Protocol decision</td>
+<td style="border-color: #000000;width: 75.2609%;">Protocol selected from requirements, not arbitrarily</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">Data</td>
+<td style="border-color: #000000;width: 75.2609%;">Meaningful handling of IoT data/state/events</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">Edge/Cloud</td>
+<td style="border-color: #000000;width: 75.2609%;">Explicit placement decision, even if one is intentionally not used</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">Failure</td>
+<td style="border-color: #000000;width: 75.2609%;">Consider at least one communication/component failure</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">Scalability</td>
+<td style="border-color: #000000;width: 75.2609%;">Explain what happens if system size increases significantly</td>
+</tr>
+<tr style="height: 72.7557px;">
+<td style="border-color: #000000;width: 19.9751%;">Application</td>
+<td style="border-color: #000000;width: 75.2609%;">Software consumes, presents, controls, analyzes, or acts on IoT information</td>
+</tr>
+<tr style="height: 44.8295px;">
+<td style="border-color: #000000;width: 19.9751%;">Security</td>
+<td style="border-color: #000000;width: 75.2609%;">Relevant security concerns identified later in the course</td>
+</tr>
+</tbody>
+</table>
+<p>You don&#39;t have to decide everything until Lab 3, these we will learn in the course, so you can keep updating your architecture.&#160;</p>
+<p>I would not say: <span></span>you don&#39;t have to contail everything in your project.&#160;</p>
+<p>Instead:</p>
+<p>&quot;<strong>If a technology is relevant, justify its use. If it is not relevant, explain why.</strong>&quot;</p>
+<p>But you need to include reasonable subject, it cannot be too easy like 2.semester or 3.semester or 4.semester. (will be explained more about this)&#160;</p></body></html>

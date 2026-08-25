@@ -1,0 +1,378 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><base href="https://brightspace.au.dk"><title>Track A: Campus Smart Room Control </title></head><body><h1>Track A: Campus Smart Room Control </h1><h2>Track A: Campus Smart Room Control&#160;</h2>
+<table border="1" style="border-collapse: collapse;width: 100.049%;height: 249.179px;"><colgroup><col style="width: 99.8641%;"/></colgroup>
+<tbody>
+<tr style="height: 249.179px;">
+<td>
+<p><span style="font-size: 16px;"><em><strong>Lab 1 is an exploratory lab</strong>. You are <span style="text-decoration: underline;">NOT expected to complete every activity or question.</span></em></span></p>
+<ul>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>Choose ONE track.</em></span></li>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>Start with the Core Activity.</em></span></li>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>If you have more time, continue with the Extension Activities.</em></span></li>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>There is <span style="text-decoration: underline;">no required submission for Lab 1</span>.</em></span></li>
+</ul>
+<p><span style="font-size: 16px;"><em>The <strong>purpose is to discuss, explore and identify IoT software problems</strong> that we will learn how to solve during the course.</em></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3>1. Example Scenario</h3>
+<p>A university has installed a smart room system&#160;</p>
+<p>each room contains:&#160;</p>
+<ul>
+<li>Temperature and CO2 sensors</li>
+<li>Motion and Occupancy sensors</li>
+<li>Window sensors</li>
+<li>Power consumption monitoring&#160;</li>
+<li>Lighting control&#160;</li>
+<li>HVAC control</li>
+<li>equipment monitoring</li>
+<li>One import requirement concerns open windows after 16.</li>
+</ul>
+<p>Basic Requirement:&#160;</p>
+<ul>
+<li><span style="text-decoration: underline;">After 16:00 (4 PM)</span>, a window may remain open while the room is in use.&#160;</li>
+<li>if the room is <span style="text-decoration: underline;">not in use</span> and the <span style="text-decoration: underline;">window remains open</span> , an alarm should be generated</li>
+<li>the problem is that the software must determine whether the room is actually in use.&#160;</li>
+</ul>
+<h3>2. Task A1: What is actually happening in this scenario?&#160;</h3>
+<p>Consider Room 111.</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Time</th>
+<th style="border-color: #000000;">Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">15:55</td>
+<td style="border-color: #000000;">8 people in the room</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">15:58</td>
+<td style="border-color: #000000;">Occupancy sensor reports 0</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:00</td>
+<td style="border-color: #000000;">Calendar reservation ends</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:01</td>
+<td style="border-color: #000000;">Window opens</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:02</td>
+<td style="border-color: #000000;">No motion detected</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:03</td>
+<td style="border-color: #000000;">Power consumption is 2.1 kW</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:04</td>
+<td style="border-color: #000000;">Motion detected</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:05</td>
+<td style="border-color: #000000;">CO2 is 1400 ppm</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:06</td>
+<td style="border-color: #000000;">No further motion detected</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:08</td>
+<td style="border-color: #000000;">Window remains open</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:10</td>
+<td style="border-color: #000000;">Motion detected again</td>
+</tr>
+</tbody>
+</table>
+<p></p>
+<p><strong><span style="color: #4500db;">Your task :&#160;</span></strong></p>
+<ul>
+<li><span style="color: #000000;">Determine how the software should decide whether the room is &quot;in use.&quot;</span></li>
+<li><span style="color: #000000;">Do not simply use one sensor without justification.&#160;</span></li>
+</ul>
+<p><span style="color: #000000;"><strong>Consider</strong>:&#160;</span></p>
+<ul>
+<li><span style="color: #000000;">motion</span></li>
+<li><span style="color: #000000;">occupancy</span></li>
+<li><span style="color: #000000;">calendar</span></li>
+<li><span style="color: #000000;">CO2</span></li>
+<li><span style="color: #000000;">Power consumption</span></li>
+<li><span style="color: #000000;">lighting</span></li>
+<li><span style="color: #000000;">equipment activity (e.g., projector on, AV system-microphone, whitebord on, etc )</span></li>
+</ul>
+<p><span style="color: #000000;"><strong>Questions</strong>:&#160;</span></p>
+<ul>
+<li style="color: #000000;font-weight: bold;"><strong><span style="color: #000000;">Q1) Which information would you use?&#160;</span></strong></li>
+<li style="color: #000000;font-weight: bold;"><strong><span style="color: #000000;">Q2) Which information would you trust most? why?</span></strong></li>
+<li><span style="color: #000000;">Q3) How long should a motion detection remain valid? why?</span></li>
+<li><span style="color: #000000;">Q4) Can &quot;no motion&quot; mean that the room is empty?&#160;</span></li>
+<li><span style="color: #000000;">Q5) What should happen when sensors disagree? <strong>what kind of disagreement?</strong></span></li>
+<li style="font-weight: bold;color: #000000;"><span style="color: #000000;"><strong>Q6) what to submit? to where?&#160;</strong></span></li>
+</ul>
+<h3><span style="color: #000000;">Todo: Create a decision table</span></h3>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Situation</th>
+<th style="border-color: #000000;">Room in use?</th>
+<th style="border-color: #000000;">Alarm?</th>
+<th style="border-color: #000000;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">16:01</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:02</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:04</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:06</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:08</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:10</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+</tbody>
+</table>
+<p>You must justify your decisions.</p>
+<h3></h3>
+<h3>3. Task A2: Design the expected behavior&#160;</h3>
+<p>Now define how you think the system should behave.&#160;</p>
+<p>University wants approximately this behavior:&#160;</p>
+<ul>
+<li>Window open plus room &quot;in use&quot; means window allowed</li>
+<li>Window open plus room &quot;not in use&quot; for 5 minutes means alarm ON and HVAC OFF</li>
+<li>Window still open plus room &quot;not in use&quot; for another 10 minutes means notify building staff.&#160;</li>
+</ul>
+<p><strong><span style="color: #4500db;">Your task :</span></strong> Improve this rule&#160;&#160;</p>
+<p><span style="color: #4500db;"><strong>Consider</strong></span>:&#160;</p>
+<ul>
+<li>What exactly means &quot;room not in use for 5 minutes&quot;?</li>
+<li>What happens if motion is detected again?</li>
+<li>Should the alarm immediately disappear?&#160;</li>
+<li>Should HVAC automatically restart?&#160;</li>
+<li>What if the window is till open?&#160;</li>
+<li>What if the motion detection was false?&#160;</li>
+<li>What to submit?&#160;</li>
+</ul>
+<p>Draw a simple state or behavior diagram showing:&#160;</p>
+<ul>
+<li>Normal&#160;</li>
+<li>Window open</li>
+<li>Waiting for activity&#160;</li>
+<li>Alarm</li>
+<li>HVAC off</li>
+<li>Staff notification&#160;</li>
+<li>Activity detected again</li>
+</ul>
+<p>You <span style="text-decoration: underline;">do NOT need to use formal UML</span> (this is NOT system engineering course).&#160;Just draw any simple informal drawings (including hand drawing with some circles) whatever suits to present your ideas.&#160;</p>
+<h3>4. Task A3 : Network disappears</h3>
+<p>Now <strong>something goes wrong. </strong>(fail scenario)</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Time</th>
+<th style="border-color: #000000;">Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">16:00</td>
+<td style="border-color: #000000;">Connection to remote system lost</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:02</td>
+<td style="border-color: #000000;">Window opens</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:03</td>
+<td style="border-color: #000000;">Motion detected</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:05</td>
+<td style="border-color: #000000;">No further motion</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:10</td>
+<td style="border-color: #000000;">Window remains open</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">16:12</td>
+<td style="border-color: #000000;">Connection restored</td>
+</tr>
+</tbody>
+</table>
+<p></p>
+<p><strong><span style="color: #4500db;">Your task :</span></strong> Decide how the room should behave while disconnected</p>
+<p><strong>Questions to discuss:&#160;</strong></p>
+<ul>
+<li>Can the window alarm still work?</li>
+<li>Can HVAC still be controlled?</li>
+<li>What information must be kept locally?</li>
+<li>What should happen to events generated while offline?</li>
+<li>What should be sent when the connection returns?&#160;</li>
+<li>For example, is this sufficient?&#160;
+<ul>
+<li>Window equals CLOSED</li>
+</ul>
+</li>
+<li>Or should the remote system receive:&#160;
+<ul>
+<li>Window opened at 16:02</li>
+<li>Motion detected at 16:03</li>
+<li>No activity afterwards</li>
+<li>Alarm condition occurred</li>
+<li>Window later closed</li>
+</ul>
+</li>
+</ul>
+<p><strong>Complete </strong>:&#160;</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Function</th>
+<th style="border-color: #000000;">Must work offline?</th>
+<th style="border-color: #000000;">Can wait for remote system?</th>
+<th style="border-color: #000000;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">Sensor measurement</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Window detection</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Alarm decision</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">HVAC control</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Historical data</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Staff notification</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+</tbody>
+</table>
+<p></p>
+<h3>5. Task A4: Scale challenge</h3>
+<p>The prototype has: 10 rooms and 100 sensors</p>
+<p>University wants to expand:&#160;</p>
+<ul>
+<li>3000 rooms</li>
+<li>30,000 sensors</li>
+<li>5000 controllable devices</li>
+</ul>
+<p><span style="color: #4500db;"><strong>Your task</strong>:</span> Identify 4 assumptions from the small prototype that may no longer work well. Do not design the final architecture yet.&#160;</p>
+<p>For each problem <strong>explain</strong>:&#160;</p>
+<ul>
+<li>What changes?</li>
+<li>What does it matter?</li>
+<li>What design question must eventually be answered?&#160;</li>
+<li>Four scalability problems with explanations.</li>
+</ul>
+<p>-------&#160; end of Track A ----------------</p>
+<h3>Summary of recommended Activities&#160;</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core</td>
+<td>Activity 1: Decide whether the room is actually in use</td>
+</tr>
+<tr>
+<td>Recommended</td>
+<td>Activity 2: Design expected behavior</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td>Activity 3: Network disappears</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td>Activity 4: Scale challenge</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p>Note:&#160;</p>
+<ul>
+<li>You do not need to submit answers to all of these activities.</li>
+<li>The activities and questions are designed to help you explore the scenario, discuss possible solutions with your group, and develop a systematic way of thinking about IoT software problems.</li>
+</ul>
+<p>Use the Track A scenario and questions to:<span></span></p>
+<ul>
+<li>understand how different parts of an IoT system interact</li>
+<li>identify possible problems, failures, and unexpected situations</li>
+<li>consider different software design decisions and their consequences</li>
+<li>practice reasoning before selecting a particular technology or solution</li>
+</ul>
+<p>Most importantly, <strong>apply the same way of thinking to your own SWIoT project</strong>.</p>
+<p>Ask similar questions about your own system:</p>
+<ul>
+<li>What can go wrong?</li>
+<li>What happens when data or communication is delayed or unavailable?</li>
+<li>Which functions should continue during a failure?</li>
+<li>Where should important decisions be made?</li>
+<li>What happens when different parts of the system have different information?</li>
+<li>What changes when the system scales?</li>
+</ul>
+<p>The purpose of this lab is therefore not to find one correct solution to the Track A scenario. The scenario is a practice case <strong>for developing a problem-solving and design-thinking approach that you can use throughout your SWIoT project</strong>&#160;and the rest of the course.</p>
+<p>/Jenny</p>
+<p></p></body></html>

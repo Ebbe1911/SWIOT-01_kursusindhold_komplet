@@ -1,0 +1,463 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><base href="https://brightspace.au.dk"><title>Track C Smart Agriculture: Vineyard During a Heat Wave</title></head><body><h1>Track C Smart Agriculture: Vineyard During a Heat Wave</h1><h2>Track C Smart Agriculture: Vineyard During a Heat Wave</h2>
+<table border="1" style="border-collapse: collapse;width: 100.049%;"><colgroup><col style="width: 99.9865%;"/></colgroup>
+<tbody>
+<tr>
+<td>
+<p><span style="font-size: 16px;"><em><strong>Lab 1 is an exploratory lab</strong>. You are <span style="text-decoration: underline;">NOT expected to complete every activity or question.</span></em></span></p>
+<ul>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>Choose ONE track.</em></span></li>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>Start with the Core Activity.</em></span></li>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>If you have more time, continue with the Extension Activities.</em></span></li>
+<li style="font-style: italic;font-size: 16px;"><span style="font-size: 16px;"><em>There is <span style="text-decoration: underline;">no required submission for Lab 1</span>.</em></span></li>
+</ul>
+<p><span style="font-size: 16px;"><em>The <strong>purpose is to discuss, explore and identify IoT software problems</strong> that we will learn how to solve during the course.</em></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Focus on : Data and Intelligent IoT software</p>
+<h3>1. What is this track about?&#160;</h3>
+<ul>
+<li>An IoT system can collect and provide a large amount of data.</li>
+<li>But having data does not automatically tell software what decision to make.</li>
+</ul>
+<p>therefore, Software may need to consider:&#160;</p>
+<ul>
+<li>current information</li>
+<li>historical information</li>
+<li>different data sources</li>
+<li>context</li>
+<li>constraints</li>
+<li>uncertainty</li>
+<li>the consequences of making a wrong decision</li>
+<li>etc..</li>
+</ul>
+<p>In this track C, you will investigate how software can use IoT data to support decisions.&#160;</p>
+<p><strong>Important</strong>: This is NOT a hardware exercise.</p>
+<p>Assume that all required <strong>data </strong>is <strong>already </strong>collected and <strong>available to the software</strong> platform.&#160;</p>
+<ul>
+<li>you do NOT need to design/consider any hardware (sensors, devices, electronics or data acquisition)</li>
+<li>you also do NOT need to consider/implement AI or Machine Learning in this lab.&#160;</li>
+</ul>
+<p>This is all about software thinking.</p>
+<p><strong><span style="color: #4500db;">Your task:</span></strong></p>
+<ul>
+<li>&#160;to think from the software and data perspective.</li>
+</ul>
+<hr/>
+<h3><strong>2. Scenario: Vineyard during a heat wave</strong><strong></strong></h3>
+<ul>
+<li>A vineyard is experiencing <strong>a seven-day heat wave</strong>.</li>
+<li>The vineyard is<span style="text-decoration: underline;"> <strong>divided into five</strong></span> neighboring management <span style="text-decoration: underline;"><strong>zones</strong></span>: <span style="text-decoration: underline;">Zone A, Zone B, Zone C, Zone D, Zone E</span></li>
+</ul>
+<p>All 5 Zones experience the same general water conditions, <span style="text-decoration: underline;"><strong>but </strong></span>their local zone conditions can be different.&#160;</p>
+<p>For example, <strong>the zone conditions can differ because of</strong>:&#160;</p>
+<ul>
+<li>Soil characteristics and local growing conditions&#160;</li>
+<li>previous irrigation (e.g., has been watered recently, how much applied etc.)</li>
+<li>crop condition</li>
+<li>Sun exposure</li>
+<li>historical response to heat&#160;</li>
+</ul>
+<p>The <span style="text-decoration: underline;">vineyard uses an IoT software platform to help the vineyard manager decide</span> <span style="text-decoration: underline;">where limited water should be used</span>.</p>
+<p>The platform already has information about:</p>
+<ul>
+<li>current field condition</li>
+<li>heat stress</li>
+<li>water demand&#160;</li>
+<li>recent irrigation</li>
+<li>weather forecast</li>
+<li>historical heat-wave vulnerability</li>
+<li>current crop sensitivity</li>
+</ul>
+<p>The <strong>software needs to support making decisions</strong>, e.g., :&#160;</p>
+<ul>
+<li style="font-weight: bold;"><strong>Which zones require attention?<span></span></strong></li>
+<li style="font-weight: bold;"><strong>Which zones should receive irrigation first?</strong></li>
+<li style="font-weight: bold;"><strong>Which zones can wait?</strong></li>
+<li style="font-weight: bold;"><strong>How confident should we be in the recommendation?</strong></li>
+</ul>
+<hr/>
+<h3>3. Current Situation</h3>
+<ul>
+<li>It is 12:00 on Day 3 of the heat wave.&#160;</li>
+<li>The expected maximum temperature today is 39 degrees (Celsius).</li>
+<li>The weather forecast gives a 60 percent probability of rain within the next 12 hours.&#160;</li>
+<li>The available water is sufficient to fully irrigate only two of the five zones today.</li>
+</ul>
+<p>Software platform provides the following information:&#160;</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Information</th>
+<th style="border-color: #000000;">Zone A</th>
+<th style="border-color: #000000;">Zone B</th>
+<th style="border-color: #000000;">Zone C</th>
+<th style="border-color: #000000;">Zone D</th>
+<th style="border-color: #000000;">Zone E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">Current condition</td>
+<td style="border-color: #000000;">Dry</td>
+<td style="border-color: #000000;">Moderate</td>
+<td style="border-color: #000000;">Very dry</td>
+<td style="border-color: #000000;">Dry</td>
+<td style="border-color: #000000;">Moderate</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Heat stress</td>
+<td style="border-color: #000000;">High</td>
+<td style="border-color: #000000;">Medium</td>
+<td style="border-color: #000000;">High</td>
+<td style="border-color: #000000;">High</td>
+<td style="border-color: #000000;">Medium</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Water demand</td>
+<td style="border-color: #000000;">High</td>
+<td style="border-color: #000000;">Medium</td>
+<td style="border-color: #000000;">High</td>
+<td style="border-color: #000000;">Medium</td>
+<td style="border-color: #000000;">High</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Irrigated within last 24 h</td>
+<td style="border-color: #000000;">No</td>
+<td style="border-color: #000000;">Yes</td>
+<td style="border-color: #000000;">No</td>
+<td style="border-color: #000000;">No</td>
+<td style="border-color: #000000;">Yes</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Historical heat-wave vulnerability</td>
+<td style="border-color: #000000;">Medium</td>
+<td style="border-color: #000000;">Low</td>
+<td style="border-color: #000000;">High</td>
+<td style="border-color: #000000;">Medium</td>
+<td style="border-color: #000000;">High</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Current crop sensitivity</td>
+<td style="border-color: #000000;">Medium</td>
+<td style="border-color: #000000;">Low</td>
+<td style="border-color: #000000;">High</td>
+<td style="border-color: #000000;">Medium</td>
+<td style="border-color: #000000;">High</td>
+</tr>
+</tbody>
+</table>
+<p>Common information for all zones:</p>
+<ul>
+<li>Expected maximum temperature: 39 degrees Celsius</li>
+<li>Rain probability during next 12 hours: 60 percent</li>
+<li>Available water: Enough for only two zones</li>
+<li>Your task is not simply to find the driest zone.</li>
+</ul>
+<p><strong>Think about how software should use all available information to support a decision.&#160;</strong></p>
+<p></p>
+<hr/>
+<h3>4. Activity 1: Is one piece of information enough?&#160;</h3>
+<p>Imagine if the software uses this very simple rule:&#160;</p>
+<ul>
+<li style="font-style: italic;"><em>If Current Condition equals Dry or Very Dry, recommend irrigation.</em></li>
+</ul>
+<p>Using this rule:&#160;</p>
+<ul>
+<li>Zone A, Zone C, Zone D need irrigation =&gt; 3 zones need water.</li>
+</ul>
+<p><strong>But </strong>there is enough <span style="text-decoration: underline;">water only for two zones</span>.&#160;</p>
+<p><span style="color: #4500db;"><strong>Your task:</strong></span>&#160;</p>
+<ul>
+<li><strong>Q1) </strong>Is current field condition alone enough for the software to decide which zones should receive water? Explain why or why not.</li>
+<li><strong>Q2)</strong> Look at Zone C. it has&#160;
+<ul>
+<li>very dry condition</li>
+<li>High heat stress</li>
+<li>High water demand</li>
+<li>No irrigation during the last 24 hours</li>
+<li>High historical heat-wave vulnerability</li>
+<li>High crop sensitivity</li>
+<li><strong>Does considering these pieces of information together give the software stronger evidence than simply:</strong>&#160;
+<ul>
+<li>Zone C equals Very Dry? Why?&#160;</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Q3)</strong> Compare Zone A and Zone E.
+<ul>
+<li>Zone A is currently Dry.&#160;</li>
+<li>Zone E is currently Moderate.</li>
+<li>However, Zone E has:&#160;
+<ul>
+<li>High water demand</li>
+<li><span style="font-size: 0.95rem;letter-spacing: 0.02rem;">High historical vulnerability</span></li>
+<li>High crop sensitivity</li>
+<li>and was irrigated within the last 24 hours.</li>
+</ul>
+</li>
+<li>Which zone should receive higher priority? There is not necessarily one correct answer. Explain which information influenced your decision.&#160;</li>
+</ul>
+</li>
+</ul>
+<p>One data value may not be enough to make a good software decision.</p>
+<hr/>
+<h3>5. Activity 2: Prioritize the five zones</h3>
+<p>Software must now recommend which two zones should receive irrigation first.&#160;</p>
+<p><strong><span style="color: #4500db;">Your task:&#160;</span></strong></p>
+<ul>
+<li>Rank the five zones: Priority 1, Priority 2, Priority 3, Priority 4, Priority 5</li>
+</ul>
+<p><strong>Compare:&#160;</strong></p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Priority</th>
+<th style="border-color: #000000;">Zone</th>
+<th style="border-color: #000000;">Why? Which information influenced your decision?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">1</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">2</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">3</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">4</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">5</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+</tbody>
+</table>
+<p>Do not simply count how many HIGH values each zone has.<br/><span style="font-size: 0.95rem;letter-spacing: 0.02rem;">Think about whether all information should have the same importance.</span></p>
+<p><span style="font-size: 0.95rem;letter-spacing: 0.02rem;"><strong>Discuss:</strong>&#160;</span></p>
+<ul>
+<li>Should Current Condition and Crop Sensitivity have equal importance?<span></span></li>
+<li>Should recent irrigation reduce the priority?</li>
+<li>Should historical vulnerability influence today&#39;s decision?</li>
+<li>Should the current five-day heat wave change how historical information is interpreted?</li>
+<li>Should the 60 percent rain forecast affect your ranking?</li>
+</ul>
+<p><strong>Now propose a software recommendation for each zone with: NO ACTION, MONITOR, IRRIGATION RECOMMENDED, HIGH-PRIORITY IRRIGATION</strong></p>
+<p><strong>Explain why the software would make each recommendation.&#160;</strong></p>
+<hr/>
+<h3>6. Activity 3: What happens when the data conflicts?&#160;</h3>
+<p>At 13:00, new information becomes available for Zone C.</p>
+<p>Software now contains:</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Information</th>
+<th style="border-color: #000000;">Zone C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">Current condition</td>
+<td style="border-color: #000000;">Very dry</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Heat stress</td>
+<td style="border-color: #000000;">High</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Irrigation record</td>
+<td style="border-color: #000000;">Irrigated at 11:30</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Recorded water usage</td>
+<td style="border-color: #000000;">Very low</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Crop sensitivity</td>
+<td style="border-color: #000000;">High</td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Rain expected next 6 h</td>
+<td style="border-color: #000000;">No</td>
+</tr>
+</tbody>
+</table>
+<p>But, There is a problem. The irrigation record says:</p>
+<ul>
+<li>Zone C was irrigated at 11:30.&#160;</li>
+<li>But the water-usage information says:
+<ul>
+<li>Very little water was actually used.</li>
+</ul>
+</li>
+<li>And the current condition is still:
+<ul>
+<li>Very dry</li>
+</ul>
+</li>
+</ul>
+<p><strong><span style="color: #4500db;">Your task:</span></strong></p>
+<ul>
+<li>Do not try to guess immediately what physically happened.&#160;</li>
+<li>Instead, think about what the software should do.</li>
+</ul>
+<p><strong>Questions:</strong>&#160;</p>
+<ul>
+<li>Q1) Does the available information agree? Which pieces of information appear to conflict?&#160;</li>
+<li>Q2) Can the software confidently conclude that Zone C was successfully irrigated? Why or why not?&#160;</li>
+<li>Q3) What are some possible explanations? <em>For example: irrigation process started but did not complete, or the irrigation record is incorrect, etc.&#160;</em></li>
+<li>Q4) Should the software still make a confident irrigation decision?&#160;<br/>&#160; &#160;Or should it indicate that the available information is uncertain?&#160;</li>
+<li>Q5) What additional information would help the software make a better decision?&#160;</li>
+</ul>
+<p><strong>Complete </strong>the table:&#160;</p>
+<table style="border-collapse: collapse;border-color: #000000;" border="1">
+<thead>
+<tr>
+<th style="border-color: #000000;">Information</th>
+<th style="border-color: #000000;">What does it suggest?</th>
+<th style="border-color: #000000;">Can we trust it completely?</th>
+<th style="border-color: #000000;">What should the software do with it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border-color: #000000;">Very dry</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Irrigated at 11:30</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">Very low water usage</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">High heat stress</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+<tr>
+<td style="border-color: #000000;">No rain expected</td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+<td style="border-color: #000000;"></td>
+</tr>
+</tbody>
+</table>
+<p>When information conflicts, software needs a way to recognize uncertainty rather than blindly making a decision.</p>
+<hr/>
+<h3>7. Activity 4: Current condition vs. Historical pattern</h3>
+<p>Now compare two other vineyard zones.</p>
+<p>During the last five observations:</p>
+<table border="1" style="border-collapse: collapse;width: 27.867%;"><colgroup><col style="width: 39.8292%;"/><col style="width: 60.1342%;"/></colgroup>
+<tbody>
+<tr>
+<td><strong>Zone D</strong></td>
+<td><strong>Zone E</strong></td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>Dry</td>
+</tr>
+<tr>
+<td>Normal&#160;</td>
+<td>Dry</td>
+</tr>
+<tr>
+<td>Moderate</td>
+<td>Dry</td>
+</tr>
+<tr>
+<td>Dry&#160;</td>
+<td>Dry</td>
+</tr>
+<tr>
+<td>Very Dry</td>
+<td>Dry</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Assume that both zones are currently classified as: Very Dry&#160;</li>
+</ul>
+<p><strong><span style="color: #4500db;">Your Task :</span></strong>&#160;</p>
+<ul>
+<li>Q1) If you look only at the current condition, do the two zones appear similar?&#160;</li>
+<li>Q2) If you look at the previous observations, are they still similar?&#160;</li>
+<li>Q3) Which zone shows a stronger change from its previous condition?&#160;</li>
+<li>Q4) Could this change be important even if both zones currently have the same value?&#160;</li>
+<li>Q5) What should software preserve if it wants to recognize this type of change?&#160;</li>
+<li>For example, consider:
+<ul>
+<li>previous values<span></span></li>
+<li>recent trends</li>
+<li>normal condition for the zone</li>
+<li>previous heat-wave behavior</li>
+<li>previous irrigation and response</li>
+</ul>
+</li>
+</ul>
+<p>Think these:</p>
+<p>Current value tells software: <span></span><em>What is the situation now?</em><br/>Historical information can tell software: <em>How did we arrive here? , Is this normal? , Is the situation becoming better or worse?&#160;<br/></em>A software system may need both.&#160;<em><br/></em></p>
+<hr/>
+<h3>There can be more things to consider in a real system.&#160;</h3>
+<p>but we will wrap up like this , but think about what the software needs to do in these kind of IoT system.&#160;</p>
+<p>for example:&#160;</p>
+<table border="1" style="border-collapse: collapse;width: 50.8403%;"><colgroup><col style="width: 100%;"/></colgroup>
+<tbody>
+<tr>
+<td>Available data<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>Is the data complete and consistent?<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>What is the current condition?<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>What does the recent history show?<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>What is the forecast?<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>What constraints exist?<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>How vulnerable is this zone?<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>How confident are we?<br/>&#160; &#160; &#160;|<br/>&#160; &#160; &#160;v<br/>Recommendation (decision making)</td>
+</tr>
+</tbody>
+</table>
+<p>Your group can think about:&#160;&#160;</p>
+<ul>
+<li>What information should be considered?<span></span></li>
+<li>How should conflicting information be handled?</li>
+<li>How should historical information be used?</li>
+<li>How should uncertainty be represented?</li>
+<li>How should limited water influence the decision?</li>
+<li>What recommendation should the software produce?</li>
+</ul>
+<hr/>
+<p><strong>Apply these software thinking to your own SWIoT project</strong></p>
+<p><strong>Questions for software thinking to your own project can be:&#160;</strong></p>
+<ul>
+<li>Does your software make decisions based on data?<span></span></li>
+<li>Is one piece of information enough?</li>
+<li>Could different information sources disagree?</li>
+<li>Could information be incomplete or outdated?</li>
+<li>Does context change the meaning of your data?</li>
+<li>Do you need historical information?</li>
+<li>Could a trend be more important than a single current value?</li>
+<li>Does your software have constraints when making decisions?</li>
+<li>Does your software use uncertain information?</li>
+<li>What happens if the software makes the wrong decision?</li>
+<li>Should decisions be automatic or recommendations?</li>
+<li>Should the software explain why it made a decision?</li>
+<li>What happens when the amount of data becomes much larger?</li>
+</ul>
+<p>Note: You do not need to solve all of these problems. or You may not be able to satisfy all these questions, then, think and Identify which questions are relevant or important to your project and discuss them with your IoT group. (May Choose at least three questions that are relevant to your project. )</p>
+<p><strong></strong></p></body></html>
