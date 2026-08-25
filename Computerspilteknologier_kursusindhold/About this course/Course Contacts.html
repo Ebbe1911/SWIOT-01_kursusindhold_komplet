@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/shared/HTML-Template-Library/HTML-Templates-V2-Easy/module_templates/delphinus1-0.css">
+<link rel="stylesheet" href="/shared/HTML-Template-Library/HTML-Templates-V2-Easy/module_templates/pure1-0.css">
+<link rel="stylesheet" href="/shared/HTML-Template-Library/HTML-Templates-V2-Easy/module_templates/bs-style1-0.css">
+<link rel="preload" as="font" href="https://fonts.au.dk/fonts/fa-pro-solid-900.otf" type="font/otf" crossorigin="anonymous">
+<link rel="preload" as="font" href="https://fonts.au.dk/fonts/au_peto-webfont.woff" type="font/woff" crossorigin="anonymous">
+<script>window.addEventListener('message', function(event) { 
+					if( !event.data ) {
+						return;
+					}
+
+					let params;
+					try {
+						params = JSON.parse( event.data );
+					}
+					catch {
+						return;
+					}
+					if( !params.subject || params.subject !== 'lti.frameResize' ) {
+						return;
+					}
+
+					const MAX_FRAME_HEIGHT = 10000;
+					if( !params.height || params.height < 1 || params.height > MAX_FRAME_HEIGHT ) {
+						console.warn( 'Invalid height value received, aborting' );
+						return;
+					}
+					const el = document.getElementsByTagName( 'iframe' );
+					for ( let i=0; i < el.length; i++ ) {
+						if( el[i].contentWindow === event.source ) {
+							el[i].style.height = params.height + 'px';
+
+							console.info( 'Setting iFrame height to ' + params.height );
+
+							if( el[i].getAttribute('lockwidth') !== 'true'){
+								el[i].style.width = '100%';
+								console.info( 'Setting iFrame width to 100%' );
+							}
+						}
+					}
+				});</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/embeds.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
+					window.D2L.EmbedRenderer.renderEmbeds(document.body);
+				});</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/mathjax.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
+					if (document.querySelector('math, .d2l-element, .d2l-cplus-layout') || /\$\$|\\\(|\\\[|\\begin{|\\ref{|\\eqref{/.test(document.body.innerHTML)) {
+						document.querySelectorAll('mspace[linebreak="newline"]').forEach(elm => {
+							elm.setAttribute('style', 'display: block; height: 0.5rem;');
+						});
+
+						document.querySelectorAll('math mmultiscripts > none').forEach(elm => {
+							const mrow = document.createElementNS('http://www.w3.org/1998/Math/MathML', 'mrow');
+							elm.replaceWith(mrow);
+						});
+
+						window.D2L.MathJax.loadMathJax({
+							outputScale: 1.5,
+							renderLatex: false,
+							enableMML3Support: false
+						});
+					}
+				});</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/prism.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
+					document.querySelectorAll('.d2l-code').forEach(code => {
+						window.D2L.Prism.formatCodeElement(code);
+					});
+				});</script><script>document.addEventListener('DOMContentLoaded', async () => {
+				document.querySelectorAll('iframe[src*="quickLink.d2l"][src*="type=lti"]').forEach(iframe => {
+					iframe.style.borderStyle = 'none';
+				});
+			});</script><script>
+					if (window.frameElement !== null && !document.documentElement.hasAttribute('data-oslo')) {
+						const osloSettings = {"batch":"/d2l/api/oslo/batch?languageId=11","collection":"/d2l/api/oslo/collection?languageId=11","version":"W/\"20.26.7.27375.639204414406565746\""};
+						document.documentElement.setAttribute('data-oslo', JSON.stringify(osloSettings));
+					}
+				</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/creator.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', async () => {
+					const activities = [];
+					const practices = [];
+					const allPractices = document.querySelectorAll('.d2l-practice');
+					const elements = document.querySelectorAll('.d2l-element');
+					let layouts = [...document.querySelectorAll('.d2l-cplus-layout')];
+					const tables = document.querySelectorAll('table');
+					const contentStylerStyleLinks = document.querySelectorAll('head > link[href="https://templates.lcs.brightspace.com/lib/assets/css/styles.min.css"]');
+					const contentStylerOverides = document.querySelectorAll('head > link[href^="/d2l/le/contentstyler/"][data-override="override"]');
+
+					layouts = layouts.filter((layout) => layout.closest('.d2l-element.mceNonEditable') === null);
+
+					for (const practice of allPractices) {
+						const activityContainer = practice.hasAttribute('data-d2l-activity-href');
+						if (activityContainer) {
+							activities.push(practice);
+						}
+						else {
+							practices.push(practice);
+						}
+					}
+
+					if (layouts.length > 0) {
+						window.D2L.Creator.convertLayouts(layouts);
+					}
+					if (elements.length > 0) {
+						window.D2L.Creator.convertElements(elements, 6606, '/content/');
+					}
+					if (activities.length > 0) {
+						window.D2L.Creator.convertPracticeActivities(activities, 6606, '/content/');
+					}
+					if (practices.length > 0) {
+						window.D2L.Creator.convertPractices(practices, 6606, '/content/');
+					}
+					if (contentStylerStyleLinks.length > 0 && contentStylerOverides.length > 0 && tables.length > 0) {
+						window.D2L.Creator.wrapTables(tables);
+					}
+				});</script><script>function lti_launch( vars, target ) {
+					var query = '';
+					var new_tab = false;
+
+					for(var key in vars) {
+						if(query.length == 0) {
+							query += '?' + key + '=' + encodeURIComponent(vars[key]);
+						}
+						else {
+							query += '&' + key + '=' + encodeURIComponent(vars[key]);
+						}
+					}
+
+					var url = '/d2l/customization/pearsonlti/6606/Launch' + query;(target == '_blank') ? window.open( url, '_blank' ) : location.replace( url );}</script></head><body><h1>Course Contacts</h1>
+<div class="box theme--background-secondary">
+<div class="purecard">
+<div class="person_title">
+<div class="rendering rendering_personorganisationstitlesandeducationportal ">
+<p><span style="color: #003d85;"><span style="font-size: 28.8px; font-style: normal; text-transform: uppercase;">Lukas Esterle </span></span>Dr.-techn. Dipl.-Ing.</p>
+</div>
+</div>
+<div class="row view_container">
+<div class="view_person_info row__item row__item--basis-20">
+<div>Lecturer and main course responsible</div>
+<div>
+<div class="rendering rendering_person rendering_aupersonorganisationsportal rendering_person_aupersonorganisationsportal">
+<div style="margin-top: var(--spacing-m2);">
+<div><strong>E-mail: </strong><a href="#" class="link"><span>lukas.esterle@ece.au.dk</span></a></div>
+<div><strong>Link</strong>:&nbsp;<a href="https://pure.au.dk/portal/da/persons/lukas-esterle(c5e3910a-398e-472e-8773-dda31af63cc4).html">https://pure.au.dk/portal/da/persons/lukas-esterle(c5e3910a-398e-472e-8773-dda31af63cc4).html</a><br>(Open in new tab)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="view_person_photo row__item"><img src="62164017_332635717637815_2423198098609143808_n.jpg" alt="" title="" data-d2l-editor-default-img-style="true" style="max-width: 100%;"></div>
+</div>
+</div>
+</div>
+<p></p>
+<div class="box theme--background-secondary">
+<div class="purecard">
+<div class="person_title">
+<div class="rendering rendering_personorganisationstitlesandeducationportal ">
+<h2>Mikkel Westh Bengstrøm&nbsp;</h2>
+<p>BSc student</p>
+</div>
+</div>
+<div class="row view_container">
+<div class="view_person_info row__item row__item--basis-20">
+<div>Teaching Assistant and point of contact<br><br><strong>E-mail: <a href="mailto:sthompson@ece.au.dk" target="_self">202308355@post.au.dk</a>&nbsp;</strong></div>
+</div>
+</div>
+</div>
+</div>
+<p></p>
+<div class="box theme--background-secondary">
+<div class="purecard">
+<div class="person_title">
+<div class="rendering rendering_personorganisationstitlesandeducationportal ">
+<h2></h2>
+<h2></h2>
+<h2>Edin Sabic</h2>
+<p>MSc student</p>
+</div>
+</div>
+<div class="row view_container">
+<div class="view_person_info row__item row__item--basis-20">
+<div>Teaching Assistant and point of contact</div>
+<div><br><strong>E-mail: <a href="mailto:202411162@post.au.dk">202411162@post.au.dk</a></strong><strong></strong></div>
+</div>
+</div>
+</div>
+</div></body></html>

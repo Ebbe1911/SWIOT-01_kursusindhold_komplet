@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html><head>
+<script>window.addEventListener('message', function(event) { 
+					if( !event.data ) {
+						return;
+					}
+
+					let params;
+					try {
+						params = JSON.parse( event.data );
+					}
+					catch {
+						return;
+					}
+					if( !params.subject || params.subject !== 'lti.frameResize' ) {
+						return;
+					}
+
+					const MAX_FRAME_HEIGHT = 10000;
+					if( !params.height || params.height < 1 || params.height > MAX_FRAME_HEIGHT ) {
+						console.warn( 'Invalid height value received, aborting' );
+						return;
+					}
+					const el = document.getElementsByTagName( 'iframe' );
+					for ( let i=0; i < el.length; i++ ) {
+						if( el[i].contentWindow === event.source ) {
+							el[i].style.height = params.height + 'px';
+
+							console.info( 'Setting iFrame height to ' + params.height );
+
+							if( el[i].getAttribute('lockwidth') !== 'true'){
+								el[i].style.width = '100%';
+								console.info( 'Setting iFrame width to 100%' );
+							}
+						}
+					}
+				});</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/embeds.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
+					window.D2L.EmbedRenderer.renderEmbeds(document.body);
+				});</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/mathjax.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
+					if (document.querySelector('math, .d2l-element, .d2l-cplus-layout') || /\$\$|\\\(|\\\[|\\begin{|\\ref{|\\eqref{/.test(document.body.innerHTML)) {
+						document.querySelectorAll('mspace[linebreak="newline"]').forEach(elm => {
+							elm.setAttribute('style', 'display: block; height: 0.5rem;');
+						});
+
+						document.querySelectorAll('math mmultiscripts > none').forEach(elm => {
+							const mrow = document.createElementNS('http://www.w3.org/1998/Math/MathML', 'mrow');
+							elm.replaceWith(mrow);
+						});
+
+						window.D2L.MathJax.loadMathJax({
+							outputScale: 1.5,
+							renderLatex: false,
+							enableMML3Support: false
+						});
+					}
+				});</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/prism.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', function() {
+					document.querySelectorAll('.d2l-code').forEach(code => {
+						window.D2L.Prism.formatCodeElement(code);
+					});
+				});</script><script>document.addEventListener('DOMContentLoaded', async () => {
+				document.querySelectorAll('iframe[src*="quickLink.d2l"][src*="type=lti"]').forEach(iframe => {
+					iframe.style.borderStyle = 'none';
+				});
+			});</script><script>
+					if (window.frameElement !== null && !document.documentElement.hasAttribute('data-oslo')) {
+						const osloSettings = {"batch":"/d2l/api/oslo/batch?languageId=11","collection":"/d2l/api/oslo/collection?languageId=11","version":"W/\"20.26.7.27375.639204414406565746\""};
+						document.documentElement.setAttribute('data-oslo', JSON.stringify(osloSettings));
+					}
+				</script><script src="https://s.brightspace.com/lib/bsi/2026.7.210/unbundled/creator.js" type="module"></script><script>document.addEventListener('DOMContentLoaded', async () => {
+					const activities = [];
+					const practices = [];
+					const allPractices = document.querySelectorAll('.d2l-practice');
+					const elements = document.querySelectorAll('.d2l-element');
+					let layouts = [...document.querySelectorAll('.d2l-cplus-layout')];
+					const tables = document.querySelectorAll('table');
+					const contentStylerStyleLinks = document.querySelectorAll('head > link[href="https://templates.lcs.brightspace.com/lib/assets/css/styles.min.css"]');
+					const contentStylerOverides = document.querySelectorAll('head > link[href^="/d2l/le/contentstyler/"][data-override="override"]');
+
+					layouts = layouts.filter((layout) => layout.closest('.d2l-element.mceNonEditable') === null);
+
+					for (const practice of allPractices) {
+						const activityContainer = practice.hasAttribute('data-d2l-activity-href');
+						if (activityContainer) {
+							activities.push(practice);
+						}
+						else {
+							practices.push(practice);
+						}
+					}
+
+					if (layouts.length > 0) {
+						window.D2L.Creator.convertLayouts(layouts);
+					}
+					if (elements.length > 0) {
+						window.D2L.Creator.convertElements(elements, 6606, '/content/');
+					}
+					if (activities.length > 0) {
+						window.D2L.Creator.convertPracticeActivities(activities, 6606, '/content/');
+					}
+					if (practices.length > 0) {
+						window.D2L.Creator.convertPractices(practices, 6606, '/content/');
+					}
+					if (contentStylerStyleLinks.length > 0 && contentStylerOverides.length > 0 && tables.length > 0) {
+						window.D2L.Creator.wrapTables(tables);
+					}
+				});</script><script>function lti_launch( vars, target ) {
+					var query = '';
+					var new_tab = false;
+
+					for(var key in vars) {
+						if(query.length == 0) {
+							query += '?' + key + '=' + encodeURIComponent(vars[key]);
+						}
+						else {
+							query += '&' + key + '=' + encodeURIComponent(vars[key]);
+						}
+					}
+
+					var url = '/d2l/customization/pearsonlti/6606/Launch' + query;(target == '_blank') ? window.open( url, '_blank' ) : location.replace( url );}</script></head><body style="font-family: Verdana;font-size: 12pt;color: #494c4e;"><table style="width: 844pt; height: 898.172px;" width="1125" cellspacing="0" cellpadding="0" border="0"><colgroup><col style="width: 84px;" width="85"><col style="width: 475px;" width="493"><col style="width: 565px;" width="546"></colgroup>
+<tbody>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p><strong>Week</strong></p>
+</td>
+<td style="width: 370pt;" width="493">
+<p><strong>Lecture</strong></p>
+</td>
+<td style="width: 410pt;" width="546">
+<p><strong>Practical</strong></p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>1</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Intro and games history</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Group formation develop your game idea</p>
+</td>
+</tr>
+<tr style="height: 77.7969px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>2</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Production, Roles, and Processes + GIT</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Develop a plan. Develop a story for your game.<br><strong>TA: Game engine interface overview</strong></p>
+</td>
+</tr>
+<tr style="height: 55.3984px;">
+<td style="width: 64pt;">
+<p>3</p>
+</td>
+<td style="width: 370pt;">
+<p><strong>PROJECT WORK (NO LECTURE!)</strong></p>
+</td>
+<td style="width: 410pt;">
+<p><strong>TA: Introduction to input systems<br></strong><strong>Work on game</strong></p>
+</td>
+</tr>
+<tr style="height: 77.7969px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>4</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Game design and prototyping</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Plan the prototype of game<br><strong>PITCHES</strong></p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>5</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Testing and playtests</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Prepare playtest</p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>6</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Game loop and UI</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p><strong>Perform playtest</strong></p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>7</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>2D and 3D graphics</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Develop some graphics</p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p><strong>8</strong></p>
+</td>
+<td style="width: 370pt;" width="493">
+<p><strong>Efterårsferie</strong></p>
+</td>
+<td style="width: 410pt;" width="546">
+<p><strong>No LECTURE</strong></p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>9</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>World generation</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Generation of environments</p>
+</td>
+</tr>
+<tr style="height: 77.7969px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>10</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Game AI (evolving environment, opponents, NPCs, multi-agent behaviour,…)</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p><strong>TA: Scripting<br></strong><strong>Perform second playtest with prototype</strong></p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>11</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Game Physics</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Introduce physics in the game<br><strong>TA: Physics in game engines</strong></p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>12</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Sound engineering and music</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Sound engineering</p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>13</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>Distributed / Pervasive / Health / Serious games</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Refine game</p>
+</td>
+</tr>
+<tr style="height: 55.3984px;" height="39">
+<td style="width: 64pt;" width="85" height="39">
+<p>14</p>
+</td>
+<td style="width: 370pt;" width="493">
+<p>PRESENTATIONS</p>
+</td>
+<td style="width: 410pt;" width="546">
+<p>Show your work</p>
+</td>
+</tr>
+</tbody>
+</table></body></html>
